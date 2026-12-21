@@ -1,0 +1,65 @@
+# WiWork — 每晚在临时 worktree 中把 internal 试 rebase 到最新上游 tag。
+# 由 `wiwork init` 写入；可按企业流程自由修改。
+# 可选：在仓库 Settings → Secrets and variables → Actions → Variables 里设置
+#   WIWORK_REPO = <WiWork 工具所在仓库，owner/name>（不设时使用下方 checkout 步骤里的默认值）。
+name: WiWork sync check
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 北京时间 02:00
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "只检查指定的上游 tag（留空 = 最新上游 tag）"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: wiwork-sync-check
+  cancel-in-progress: true
+
+jobs:
+  sync-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout WiWork tool
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.WIWORK_REPO || 'corp/WiWork' }}
+          path: .wiwork-tool
+
+      - name: Rebase internal onto latest upstream tag (dry-run)
+        shell: bash
+        run: |
+          set -uo pipefail
+          args=(sync --dry-run)
+          if [ -n "${{ inputs.to }}" ]; then args+=(--to "${{ inputs.to }}"); fi
+          python3 .wiwork-tool/bin/wiwork "${args[@]}" 2>&1 | tee sync-check.log
+
+      - name: Diff check
+        if: success()
+        shell: bash
+        run: python3 .wiwork-tool/bin/wiwork diff-check 2>&1 | tee -a sync-check.log
+
+      - name: Publish job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f sync-check.log ]; then
+            {
+              echo '### WiWork sync check'
+              echo ''
+              echo '```'
+              cat sync-check.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

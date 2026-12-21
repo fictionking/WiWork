@@ -1,0 +1,91 @@
+# WiWork — 手动触发：把 internal rebase 到上游 tag，跑 diff-check（可选 verify），推送分支并开 PR（base = internal）。
+# 由 `wiwork init` 写入；可按企业流程自由修改。
+# 前置：Settings → Actions → General → Workflow permissions 允许 "Read and write permissions"；
+# 可选变量 WIWORK_REPO = <WiWork 工具仓库 owner/name>，不设时用下方默认值。
+name: WiWork upgrade PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "目标上游 tag（留空 = 最新上游 tag）"
+        required: false
+        type: string
+      verify:
+        description: "同步成功后运行 wiwork verify（pnpm install/build/test，耗时较长）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork (internal)
+        uses: actions/checkout@v4
+        with:
+          ref: internal
+          fetch-depth: 0
+
+      - name: Checkout WiWork tool
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.WIWORK_REPO || 'corp/WiWork' }}
+          path: .wiwork-tool
+
+      - name: Setup pnpm (verify)
+        if: ${{ inputs.verify }}
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node (verify)
+        if: ${{ inputs.verify }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Configure bot identity
+        shell: bash
+        run: |
+          git config user.name wiwork-bot
+          git config user.email wiwork-bot@users.noreply.github.com
+
+      - name: Sync internal onto upstream tag
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          TO="${{ inputs.to }}"
+          if [ -n "$TO" ]; then
+            python3 .wiwork-tool/bin/wiwork sync --to "$TO"
+          else
+            python3 .wiwork-tool/bin/wiwork sync
+          fi
+          python3 .wiwork-tool/bin/wiwork diff-check
+          BR="wiwork/sync/${TO:-latest}"
+          git switch -c "$BR"
+          echo "branch=$BR" >> "$GITHUB_OUTPUT"
+          echo "to=${TO:-latest}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify
+        if: ${{ inputs.verify }}
+        shell: bash
+        run: python3 .wiwork-tool/bin/wiwork verify
+
+      - name: Push branch and open PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BR="${{ steps.sync.outputs.branch }}"
+          git push --force-with-lease origin "HEAD:refs/heads/$BR"
+          git push origin "refs/wiwork/baseline:refs/wiwork/baseline" || true
+          if ! gh pr list --head "$BR" --json number --jq '.[0].number' | grep -q .; then
+            gh pr create --head "$BR" --base internal \
+              --title "WiWork: sync with upstream ${{ steps.sync.outputs.to }}" \
+              --body "由 WiWork 自动生成的升级 PR：把 internal 的全部内部补丁重放到上游 tag 上，并通过 diff-check。请审查冲突解决结果与 INTERNAL_CHANGES.md；合并前确认 verify 通过。"
+          fi

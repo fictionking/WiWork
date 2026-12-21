@@ -18,8 +18,12 @@ const WORK_FILL = 'var(--dsw-alias-label-primary)'
 /** ViewBox crop of the "Wi" monogram inside the full 645×151 logo. */
 const WI_VIEWBOX = { x: 16, y: 4, width: 197, height: 143 } as const
 
-/** ViewBox crop of the "Work" wordmark inside the full 645×151 logo. */
-const WORK_VIEWBOX = { x: 219, y: 4, width: 419, height: 143 } as const
+/**
+ * ViewBox crop of the "Work" wordmark inside the full 645×151 logo. Its left
+ * edge meets the mark crop at x=213 so the sidebar lockup preserves the
+ * original SVG spacing without a CSS gap.
+ */
+const WORK_VIEWBOX = { x: 213, y: 4, width: 425, height: 143 } as const
 
 /** Sidebar wordmark height in px; the brand row itself is 24px high. */
 const NAME_HEIGHT = 24

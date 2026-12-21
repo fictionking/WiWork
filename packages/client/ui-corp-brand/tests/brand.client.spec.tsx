@@ -82,7 +82,7 @@ describe('internal browser-brand plugin', () => {
 
     const name = render(<CorpBrandName />)
     const nameSvg = name.container.querySelector('svg')
-    expect(nameSvg?.getAttribute('viewBox')).toBe('219 4 419 143')
+    expect(nameSvg?.getAttribute('viewBox')).toBe('213 4 425 143')
     expect(nameSvg?.getAttribute('height')).toBe('24')
     const namePaths = Array.from(name.container.querySelectorAll('path'))
     expect(namePaths).toHaveLength(2)

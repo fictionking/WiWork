@@ -308,6 +308,12 @@
   min-width: 0;
 }
 
+/* The split WiWork SVGs meet at a shared viewBox edge, so they carry the
+   original logo spacing without the shell's mark-to-name gap. */
+.brandIdentity:has([data-corp-brand-mark]) {
+  gap: 0;
+}
+
 /* The internal WiWork lockup centers in the available sidebar brand row. */
 .brand:has([data-corp-brand-mark]) {
   justify-content: center;

@@ -200,6 +200,7 @@ describe('SidebarRoot.module.css', () => {
 
   it('keeps full-size brand artwork with a compact mark-to-name gap', () => {
     expect(declarations('.brandIdentity')?.get('gap')).toBe('5px')
+    expect(declarations('.brandIdentity:has([data-corp-brand-mark])')?.get('gap')).toBe('0')
     expect(declarations('.brandIdentity')?.get('height')).toBe('24px')
     expect(declarations('.brandName')?.get('height')).toBe('24px')
     expect(declarations('.brandName')?.get('line-height')).toBe('24px')

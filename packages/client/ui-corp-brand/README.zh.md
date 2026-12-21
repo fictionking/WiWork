@@ -1,5 +1,5 @@
 ---
-description: "内部占位品牌图形：侧栏品牌行与空白首页首屏标记。"
+description: "内部 WiWork 品牌图形：侧栏品牌行与空白首页首屏标记。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-本包为企业内部 fork 的通用浏览器品牌 slot 提供占位图形。它在侧栏品牌行注册占位标记与字标，并在空白首页标题前注册占位标记，以更低的注册优先级覆盖随产品提供的官方占位。本包只贡献浏览器呈现，不提供配置，也不产生模型输入。
+本包为企业内部 fork 的通用浏览器品牌 slot 提供 WiWork 品牌图形。它在侧栏品牌行注册 WiWork 字母标记与 Work 字标，并在空白首页标题前注册完整 WiWork logo，以更低的注册优先级覆盖随产品提供的官方占位者。本包只贡献浏览器呈现，不提供配置，也不产生模型输入。
 
 ## 目录
 
@@ -22,9 +22,9 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-`web-app` bundle 将本包挂在 `ui-brand-official` 旁；它在优先级 `-10` 注册，因此在所有构建 profile 下都会覆盖处于默认优先级的官方占位。替换 `src/client/Brand.tsx` 中的 SVG 图形即可换成企业真实的 logo 与字标。
+`web-app` bundle 将本包挂在 `ui-brand-official` 旁；它在优先级 `-10` 注册，因此在所有构建 profile 下都会覆盖处于默认优先级的官方占用者。矢量图形位于 `src/client/artwork.ts`，取自审定的 WiWork logo（`viewBox="0 0 645 151"`）。`Wi` 字母与 `Work` 字标内侧的强调部分保持粉色品牌渐变；`Work` 的其余部分使用 `var(--dsw-alias-label-primary)` 填充，因此在浅色与深色主题下都清晰可读。品牌素材更新时替换 `src/client/artwork.ts` 中的路径常量即可。
 
-`sidebar.brand.mark` 与 `sidebar.brand.name` 占位填充展开的品牌行与折叠轨道标记；`conversation.hero.brand.mark` 占位填充空白首页标题前的标记。占位通过 `ctx.slots.inject()` 等待先到达的声明，并在销毁时一并释放三处注册。
+`sidebar.brand.mark` 与 `sidebar.brand.name` 占用者分别以 `Wi` 字母与 `Work` 字标填充展开的品牌行与折叠轨道标记；`conversation.hero.brand.mark` 占用者以完整 WiWork logo 填充空白首页标题前的标记。占用者通过 `ctx.slots.inject()` 等待先到达的声明，并在销毁时一并释放三处注册。
 
 -----
 
@@ -41,8 +41,8 @@ kind: "package-reference"
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- 图形为占位字母徽标与字标；品牌发布前需在 `src/client/Brand.tsx` 中替换两者。
-- 应用图标与网页 favicon 不在 slot 系统内，不会被本包替换。
+- 矢量图形为审定的内部 WiWork logo；品牌素材变化时需一并更新 `src/client/artwork.ts` 与 `src/client/Brand.tsx`。
+- 应用图标、托盘图标与网页 favicon 不在 slot 系统内，不会被本包替换。
 
 ### 开发备注
 

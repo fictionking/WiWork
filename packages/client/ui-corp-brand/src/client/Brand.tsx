@@ -1,87 +1,120 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import type { SidebarBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type { HeroBrandMarkOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import {
+  WIWORK_LOGO_VIEWBOX,
+  WIWORK_WI_PATH,
+  WIWORK_WORK_INNER_PATH,
+  WIWORK_WORK_PATH,
+} from './artwork.ts'
 
-/** Native mark viewBox: a 4:3 emblem that sits on the sidebar brand row's 24px line. */
-const MARK_VIEWBOX = { width: 24, height: 18 } as const
+/**
+ * Theme-following ink for the "Work" wordmark: the primary label token is black
+ * in the light theme and white in the dark theme, so the approved logo stays
+ * legible on both surfaces.
+ */
+const WORK_FILL = 'var(--dsw-alias-label-primary)'
+
+/** ViewBox crop of the "Wi" monogram inside the full 645×151 logo. */
+const WI_VIEWBOX = { x: 16, y: 4, width: 197, height: 143 } as const
+
+/** ViewBox crop of the "Work" wordmark inside the full 645×151 logo. */
+const WORK_VIEWBOX = { x: 219, y: 4, width: 419, height: 143 } as const
+
+/** Sidebar wordmark height in px; the brand row itself is 24px high. */
+const NAME_HEIGHT = 24
 
 /** Presentation supplied by every brand-mark slot this package occupies. */
 type CorpBrandMarkProps = SidebarBrandMarkOwnerProps | HeroBrandMarkOwnerProps
 
+/** Build a React id usable in an SVG `url(#…)` paint reference. */
+function svgId(raw: string): string {
+  return `wiwork${raw.replaceAll(':', '')}`
+}
+
+/** Serialize a rectangular SVG viewBox. */
+function viewBoxOf(box: { readonly x: number; readonly y: number; readonly width: number; readonly height: number }): string {
+  return `${box.x} ${box.y} ${box.width} ${box.height}`
+}
+
+/** Brand gradient definition shared by the Wi monogram and the Work inner accent. */
+function WiWorkGradient({ id, variant }: { id: string; variant: 'wi' | 'inner' }): ReactNode {
+  const coords = variant === 'wi'
+    ? { x1: 114.514252, y1: 137.075195, x2: 114.514252, y2: 11.235352 }
+    : { x1: 423.947937, y1: 120.224609, x2: 423.947937, y2: 61.704102 }
+  return (
+    <linearGradient id={id} {...coords} gradientUnits="userSpaceOnUse">
+      <stop offset="0" stopColor="#ff004f" />
+      <stop offset="1" stopColor="#791745" />
+    </linearGradient>
+  )
+}
+
 /**
- * Render the internal placeholder brand mark at the host-requested size.
+ * Render the WiWork "Wi" monogram for the sidebar brand-mark seat.
  * @param props - Host-supplied mark presentation.
- * @returns the internal monogram emblem.
+ * @returns the WiWork monogram SVG.
  */
 export function CorpBrandMark({ size }: CorpBrandMarkProps): ReactNode {
+  const gradientId = svgId(useId())
   return (
     <svg
-      width={size}
-      height={(size * MARK_VIEWBOX.height) / MARK_VIEWBOX.width}
-      viewBox={`0 0 ${MARK_VIEWBOX.width} ${MARK_VIEWBOX.height}`}
+      width={(size * WI_VIEWBOX.width) / WI_VIEWBOX.height}
+      height={size}
+      viewBox={viewBoxOf(WI_VIEWBOX)}
       fill="none"
       aria-hidden="true"
     >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="22.5"
-        height="16.5"
-        rx="4"
-        fill="currentColor"
-        fillOpacity="0.12"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M5.75 5.25 8.35 12.75 12 6.75 15.65 12.75 18.25 5.25"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <defs><WiWorkGradient id={gradientId} variant="wi" /></defs>
+      <path d={WIWORK_WI_PATH} fill={`url(#${gradientId})`} />
     </svg>
   )
 }
 
 /**
- * Render the internal placeholder wordmark as text-free SVG artwork.
- * @returns the internal WiWork wordmark.
+ * Render the WiWork "Work" wordmark for the sidebar brand-name seat.
+ * @returns the WiWork wordmark SVG.
  */
 export function CorpBrandName(): ReactNode {
+  const gradientId = svgId(useId())
   return (
-    <svg width="85" height="24" viewBox="0 0 85 24" fill="none" aria-hidden="true">
-      <path
-        d="M1.5 6 6.75 18 11.5 8.5 16.25 18 22 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="26.5" cy="6" r="1.35" fill="currentColor" />
-      <path d="M26.5 9.6V18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <path
-        d="M30 6 35.2 18 40 8.5 44.8 18 50.5 6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="57.4" cy="13.8" r="4.2" stroke="currentColor" strokeWidth="2.2" />
-      <path
-        d="M66.5 9.6V18M66.5 12.6C67.6 10.4 69.4 9.4 71.6 9.6"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M77 6V18M82.4 9.6 78 13.8 83 18"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      width={(NAME_HEIGHT * WORK_VIEWBOX.width) / WORK_VIEWBOX.height}
+      height={NAME_HEIGHT}
+      viewBox={viewBoxOf(WORK_VIEWBOX)}
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs><WiWorkGradient id={gradientId} variant="inner" /></defs>
+      <path d={WIWORK_WORK_PATH} fill={WORK_FILL} />
+      <path d={WIWORK_WORK_INNER_PATH} fill={`url(#${gradientId})`} />
+    </svg>
+  )
+}
+
+/**
+ * Render the complete WiWork logo for the blank-home hero brand-mark seat.
+ * @param props - Host-supplied hero mark presentation.
+ * @returns the complete WiWork logo SVG.
+ */
+export function CorpBrandLogo({ size }: HeroBrandMarkOwnerProps): ReactNode {
+  const wiGradientId = svgId(useId())
+  const innerGradientId = svgId(useId())
+  return (
+    <svg
+      width={(size * 645) / 151}
+      height={size}
+      viewBox={WIWORK_LOGO_VIEWBOX}
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <WiWorkGradient id={wiGradientId} variant="wi" />
+        <WiWorkGradient id={innerGradientId} variant="inner" />
+      </defs>
+      <path d={WIWORK_WORK_PATH} fill={WORK_FILL} />
+      <path d={WIWORK_WORK_INNER_PATH} fill={`url(#${innerGradientId})`} />
+      <path d={WIWORK_WI_PATH} fill={`url(#${wiGradientId})`} />
     </svg>
   )
 }

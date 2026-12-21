@@ -1,6 +1,6 @@
 {
-  "name": "DeepSeek Harness",
-  "short_name": "DSH",
+  "name": "WiWork",
+  "short_name": "WiWork",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

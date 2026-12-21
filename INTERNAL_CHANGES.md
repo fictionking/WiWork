@@ -19,7 +19,8 @@
 | `INTERNAL_CHANGES.md` | 仓库根 | 新增 | 本改动清单 | 不适用（工具自身） |
 | `.github/workflows/wiwork-*.yml` | GitHub Actions | 新增 | 定时同步检查与升级 PR | 不适用（工具自身） |
 | `.gitlab/wiwork.yml` | GitLab CI | 新增 | 定时同步检查片段 | 不适用（工具自身） |
-| `packages/client/ui-corp-brand/**` | 新增 | new | 内部占位品牌包（侧栏/首屏 LOGO 与字标） | 企业提供正式品牌素材时替换 |
+| `packages/client/ui-corp-brand/**` | 新增 | new | 内部 WiWork 品牌包（侧栏 Wi/Work 字标、首屏完整 logo 及主题化 Work 填充） | 企业提供新品牌素材时替换 |
+| `packages/client/locale/**`, `packages/client/remote-connection/**`, `packages/client/ui-*/**` | packages/client | 修改 | 客户端 UI 产品名文案（DeepSeek Harness / DSH → WiWork）、8 语言本地化与测试期望/快照 | — |
 | `packages/client/README.md`, `packages/client/README.zh.md`, `packages/client/README.i18n.yaml` | packages/client | 修改 | 客户端包索引表加入 ui-corp-brand | — |
 | `packages/bundle/web-app/cordis.patch.yml`, `packages/bundle/web-app/package.json` | packages/bundle/web-app | 修改 | 在 web-app 组合中挂载 ui-corp-brand | — |
 | `packages/extensions/cordis-client-runner/src/client/slot-catalog.ts` | packages/extensions | 修改 | gen-client-catalog 生成物（含内部品牌包槽位） | — |
@@ -29,3 +30,13 @@
 | `packages/corp-*/**` | 新增 | new | 企业内部插件与适配器 | 上游提供同等能力时迁出 |
 | `packages/bundle/corp/**` | 新增 | new | 内部组合包（corp bundle） | 上游提供同等能力时迁出 |
 | `apps/corp-*/**` | 新增 | new | 企业内部应用 / 打包壳 | 上游提供同等能力时迁出 |
+| `apps/desktop/**` | apps/desktop | 修改 | 桌面打包身份（com.wiwork.desktop）、CLI 包装、安装器/欢迎页/桌面菜单文案、品牌图标与对应测试期望 | — |
+| `apps/desktop-publisher/**` | apps/desktop-publisher | 修改 | 桌面发布与网站安装器身份/文案改为 WiWork | — |
+| `apps/web/index.html`, `apps/web/vite.config.ts`, `apps/web/public/**`, `apps/web/tests/**` | apps/web | 修改 | Web 标题/Manifest/Favicon、WiWork 图标资产与客户端 UI 文案快照 | — |
+| `apps/cli/**` | apps/cli | 修改 | CLI 帮助与 Desktop 初始化提示文案改为 WiWork | — |
+| `packages/account/deepseek-chat-import/**` | packages/account | 修改 | 导入会话 UI 文案与测试期望改为 WiWork | — |
+| `packages/bundle/web-app/src/**`, `packages/bundle/sdk-app/src/**` | packages/bundle | 修改 | Web/SDK 命令描述与运行时环境说明改为 WiWork | — |
+| `packages/computer-use/app-cast/**`, `packages/computer-use/cua/**`, `packages/computer-use/cua-macos/**`, `packages/computer-use/cua-mcp/**` | packages/computer-use | 修改 | Computer Use UI 文案、helper 应用名（WiWork Computer Use.app）与测试期望 | — |
+| `packages/experimental/badge-skill-bundle/locale/**`, `packages/experimental/client-ui-connectors/**`, `packages/experimental/client-ui-voice-input/**`, `packages/experimental/inspector-profile/locale/**`, `packages/experimental/liveshare/**`, `packages/experimental/skill-badge/**` | packages/experimental | 修改 | LiveShare/连接器/语音输入等客户端 UI 产品名文案（DSH → WiWork）、技能与 inspector 本地化及测试期望 | — |
+| `packages/mcp/mcp-account/**`, `packages/mcp/mcp-client/src/oauth.ts` | packages/mcp | 修改 | OAuth 回调页与 MCP 账号/连接器 UI 文案改为 WiWork | — |
+| `scripts/client-build-environment.ts`, `scripts/client-build-environment.client.spec.ts`, `scripts/dev-web.spec.ts`, `scripts/cua-helper/**` | scripts | 修改 | 默认 Web 客户端标题、CUA helper 应用名改为 WiWork 与测试期望 | — |

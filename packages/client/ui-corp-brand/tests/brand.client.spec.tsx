@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
 import { apply, inject } from '../src/client/index.ts'
-import { CorpBrandMark, CorpBrandName } from '../src/client/Brand.tsx'
+import { CorpBrandLogo, CorpBrandMark, CorpBrandName } from '../src/client/Brand.tsx'
 import { apply as hostApply } from '../src/index.ts'
 
 afterEach(() => {
@@ -70,15 +70,37 @@ describe('internal browser-brand plugin', () => {
     }
   })
 
-  it('renders the placeholder mark at the host size and the wordmark as SVG artwork', () => {
-    const mark = render(<CorpBrandMark size={34} />)
+  it('renders the WiWork monogram and wordmark with a theme-owned Work fill', () => {
+    const mark = render(<CorpBrandMark size={143} />)
     const markSvg = mark.container.querySelector('svg')
-    expect(markSvg?.getAttribute('width')).toBe('34')
-    expect(markSvg?.getAttribute('height')).toBe('25.5')
+    expect(markSvg?.getAttribute('width')).toBe('197')
+    expect(markSvg?.getAttribute('height')).toBe('143')
+    expect(markSvg?.getAttribute('viewBox')).toBe('16 4 197 143')
+    expect(mark.container.querySelectorAll('path')).toHaveLength(1)
     mark.unmount()
 
     const name = render(<CorpBrandName />)
-    expect(name.container.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 85 24')
+    const nameSvg = name.container.querySelector('svg')
+    expect(nameSvg?.getAttribute('viewBox')).toBe('219 4 419 143')
+    expect(nameSvg?.getAttribute('height')).toBe('24')
+    const namePaths = Array.from(name.container.querySelectorAll('path'))
+    expect(namePaths).toHaveLength(2)
+    expect(namePaths[0]?.getAttribute('fill')).toBe('var(--dsw-alias-label-primary)')
+    expect(namePaths[1]?.getAttribute('fill')).toMatch(/^url\(#wiwork/)
     name.unmount()
+  })
+
+  it('renders the complete WiWork logo for the hero mark', () => {
+    const logo = render(<CorpBrandLogo size={151} />)
+    const svg = logo.container.querySelector('svg')
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 645 151')
+    expect(svg?.getAttribute('width')).toBe('645')
+    expect(svg?.getAttribute('height')).toBe('151')
+    const fills = Array.from(logo.container.querySelectorAll('path')).map(path => path.getAttribute('fill'))
+    expect(fills).toHaveLength(3)
+    expect(fills[0]).toBe('var(--dsw-alias-label-primary)')
+    expect(fills[1]).toMatch(/^url\(#wiwork/)
+    expect(fills[2]).toMatch(/^url\(#wiwork/)
+    logo.unmount()
   })
 })

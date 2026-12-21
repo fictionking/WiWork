@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-client-ui-corp-brand",
-  "description": "Internal placeholder brand artwork for the sidebar and blank-home hero",
+  "description": "Internal WiWork brand artwork for the sidebar and blank-home hero",
   "version": "0.3.0-rc.4",
   "publishConfig": {
     "access": "public"

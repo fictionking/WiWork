@@ -8,7 +8,7 @@
 - 第一列表头包含「路径」，每行是一个相对仓库根的 glob（多个用逗号分隔）：
   - `*` 只匹配单层路径片段；`**` 跨任意层级；`dir/**` 或 `dir/` 匹配目录下全部文件；
   - 不含通配符的路径按目录前缀匹配；含通配符且匹配了某级祖先目录也算命中。
-- 尽量把内部代码放进**新增独立目录**（`packages/corp-*`、`apps/corp-*`、`packages/bundle/corp/**`）；
+- 尽量把内部代码放进**新增独立目录**（`packages/wiwork-*`、`apps/wiwork-*`、`packages/bundle/wiwork/**`）；
   必须修改上游文件时，一个特性一个 commit，改动贴近原行，不要顺手格式化。
 - 每次同步上游后回头看「期望被上游取代于」：上游已原生提供同等能力时，删除对应补丁与这一行。
 - `wiwork sync` 冲突时会把这个表里的「原因」列显示在冲突文件旁边。
@@ -30,9 +30,9 @@
 | `scripts/verify-package-readme-model-experience.ts` | scripts | 修改 | 登记内部品牌包的 Model Experience 审计项 | 不适用（工具自身） |
 | `docs/subsystems/slots.md`, `docs/subsystems/slots.zh.md` | docs/subsystems | 修改 | 移除首页鲸鱼 frame 层占用后的 slot 树说明 | — |
 | `scripts/typed-errors.baseline.json` | scripts | 修改 | 移除已删除鲸鱼渲染器对应的 Error 基线放行项 | 不适用（工具自身） |
-| `packages/corp-*/**` | 新增 | new | 企业内部插件与适配器 | 上游提供同等能力时迁出 |
-| `packages/bundle/corp/**` | 新增 | new | 内部组合包（corp bundle） | 上游提供同等能力时迁出 |
-| `apps/corp-*/**` | 新增 | new | 企业内部应用 / 打包壳 | 上游提供同等能力时迁出 |
+| `packages/wiwork-*/**` | 新增 | new | 企业内部插件与适配器 | 上游提供同等能力时迁出 |
+| `packages/bundle/wiwork/**` | 新增 | new | 内部组合包（wiwork bundle） | 上游提供同等能力时迁出 |
+| `apps/wiwork-*/**` | 新增 | new | 企业内部应用 / 打包壳 | 上游提供同等能力时迁出 |
 | `apps/desktop/**` | apps/desktop | 修改 | 桌面打包身份（com.wiwork.desktop）、CLI 包装、安装器/欢迎页/桌面菜单文案、品牌图标与对应测试期望 | — |
 | `apps/desktop-publisher/**` | apps/desktop-publisher | 修改 | 桌面发布与网站安装器身份/文案改为 WiWork | — |
 | `apps/web/index.html`, `apps/web/vite.config.ts`, `apps/web/public/**`, `apps/web/tests/**` | apps/web | 修改 | Web 标题/Manifest/Favicon、WiWork 图标资产与客户端 UI 文案快照 | — |

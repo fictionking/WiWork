@@ -106,6 +106,7 @@ export function CorpBrandLogo({ size }: HeroBrandMarkOwnerProps): ReactNode {
       height={size}
       viewBox={WIWORK_LOGO_VIEWBOX}
       fill="none"
+      data-corp-hero-logo=""
       aria-hidden="true"
     >
       <defs>

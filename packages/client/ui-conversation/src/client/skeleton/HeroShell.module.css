@@ -84,6 +84,12 @@
   justify-content: center;
 }
 
+/* The internal WiWork wordmark replaces the inline fish mark and takes its
+   own centered line above the headline; the title wraps below it. */
+.fishHitbox:has([data-corp-hero-logo]) {
+  flex-basis: 100%;
+}
+
 /* The swim morph's curves poke slightly past the viewBox edges, so clipping
    would slice the tail mid-wag. The hero mark stays in the same primary ink
    as its headline. */

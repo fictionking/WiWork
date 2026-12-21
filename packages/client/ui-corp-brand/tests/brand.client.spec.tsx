@@ -96,6 +96,7 @@ describe('internal browser-brand plugin', () => {
     expect(svg?.getAttribute('viewBox')).toBe('0 0 645 151')
     expect(svg?.getAttribute('width')).toBe('645')
     expect(svg?.getAttribute('height')).toBe('151')
+    expect(svg?.hasAttribute('data-corp-hero-logo')).toBe(true)
     const fills = Array.from(logo.container.querySelectorAll('path')).map(path => path.getAttribute('fill'))
     expect(fills).toHaveLength(3)
     expect(fills[0]).toBe('var(--dsw-alias-label-primary)')

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { SlotRegistry } from '@deepseek-ai/dsh-client-ui-renderer/client'
 import { apply, inject } from '../src/client/index.ts'
-import { CorpBrandLogo, CorpBrandMark, CorpBrandName } from '../src/client/Brand.tsx'
+import { CorpBrandLogo, CorpBrandName } from '../src/client/Brand.tsx'
 import { apply as hostApply } from '../src/index.ts'
 
 afterEach(() => {
@@ -70,8 +70,8 @@ describe('internal browser-brand plugin', () => {
     }
   })
 
-  it('renders the WiWork monogram and wordmark with a theme-owned Work fill', () => {
-    const mark = render(<CorpBrandMark size={143} />)
+  it('renders the compact Wi monogram for the collapsed rail', () => {
+    const mark = render(<CorpBrandLogo size={143} rail />)
     const markSvg = mark.container.querySelector('svg')
     expect(markSvg?.getAttribute('width')).toBe('197')
     expect(markSvg?.getAttribute('height')).toBe('143')
@@ -79,19 +79,9 @@ describe('internal browser-brand plugin', () => {
     expect(markSvg?.hasAttribute('data-corp-brand-mark')).toBe(true)
     expect(mark.container.querySelectorAll('path')).toHaveLength(1)
     mark.unmount()
-
-    const name = render(<CorpBrandName />)
-    const nameSvg = name.container.querySelector('svg')
-    expect(nameSvg?.getAttribute('viewBox')).toBe('213 4 425 143')
-    expect(nameSvg?.getAttribute('height')).toBe('24')
-    const namePaths = Array.from(name.container.querySelectorAll('path'))
-    expect(namePaths).toHaveLength(2)
-    expect(namePaths[0]?.getAttribute('fill')).toBe('var(--dsw-alias-label-primary)')
-    expect(namePaths[1]?.getAttribute('fill')).toMatch(/^url\(#wiwork/)
-    name.unmount()
   })
 
-  it('renders the complete WiWork logo for the hero mark', () => {
+  it('renders the complete WiWork logo for the hero mark and expanded sidebar row', () => {
     const logo = render(<CorpBrandLogo size={151} />)
     const svg = logo.container.querySelector('svg')
     expect(svg?.getAttribute('viewBox')).toBe('0 0 645 151')
@@ -104,5 +94,17 @@ describe('internal browser-brand plugin', () => {
     expect(fills[1]).toMatch(/^url\(#wiwork/)
     expect(fills[2]).toMatch(/^url\(#wiwork/)
     logo.unmount()
+
+    const sidebar = render(<CorpBrandLogo size={24} />)
+    const sidebarSvg = sidebar.container.querySelector('svg')
+    expect(sidebarSvg?.getAttribute('viewBox')).toBe('0 0 645 151')
+    expect(sidebarSvg?.hasAttribute('data-corp-hero-logo')).toBe(true)
+    sidebar.unmount()
+  })
+
+  it('reserves the sidebar brand-name seat without drawing', () => {
+    const name = render(<CorpBrandName />)
+    expect(name.container.innerHTML).toBe('')
+    name.unmount()
   })
 })

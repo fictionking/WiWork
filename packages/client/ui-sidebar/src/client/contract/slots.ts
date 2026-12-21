@@ -104,6 +104,8 @@ declare module '@deepseek-ai/dsh-client-ui-slots/client' {
 export interface SidebarBrandMarkOwnerProps {
   /** Requested square edge in pixels. */
   size: number
+  /** True when the mark renders as the compact glyph of the collapsed rail instead of the expanded brand row. */
+  rail?: boolean
 }
 
 /** Empty owner share for the sidebar brand-name occupant. */

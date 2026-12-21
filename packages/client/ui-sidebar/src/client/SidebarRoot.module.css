@@ -308,20 +308,20 @@
   min-width: 0;
 }
 
-/* The split WiWork SVGs meet at a shared viewBox edge, so they carry the
-   original logo spacing without the shell's mark-to-name gap. */
-.brandIdentity:has([data-corp-brand-mark]) {
+/* The complete WiWork logo fills the mark seat while the name seat stays
+   empty, so the shell's mark-to-name gap does not apply. */
+.brandIdentity:has([data-corp-hero-logo]) {
   gap: 0;
 }
 
-/* The internal WiWork lockup centers in the available sidebar brand row. */
-.brand:has([data-corp-brand-mark]) {
+/* The internal WiWork logo centers in the available sidebar brand row. */
+.brand:has([data-corp-hero-logo]) {
   justify-content: center;
   padding-right: 8px;
 }
 
 /* Balance the in-flow 28px toggle and its 8px gap when it shares the row. */
-.brand:has([data-corp-brand-mark]):has(+ .toggle) {
+.brand:has([data-corp-hero-logo]):has(+ .toggle) {
   padding-left: 36px;
 }
 

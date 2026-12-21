@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-本包为企业内部 fork 的通用浏览器品牌 slot 提供 WiWork 品牌图形。它在侧栏品牌行注册 WiWork 字母标记与 Work 字标，并在空白首页标题前注册完整 WiWork logo，以更低的注册优先级覆盖随产品提供的官方占位者。本包只贡献浏览器呈现，不提供配置，也不产生模型输入。
+本包为企业内部 fork 的通用浏览器品牌 slot 提供 WiWork 品牌图形。完整 WiWork logo 填充展开的侧栏品牌行与空白首页标题前的标记，收起的轨道则使用紧凑的 Wi 字母标记；这些注册以更低的优先级覆盖随产品提供的官方占位者。本包只贡献浏览器呈现，不提供配置，也不产生模型输入。
 
 ## 目录
 
@@ -24,7 +24,7 @@ kind: "package-reference"
 
 `web-app` bundle 将本包挂在 `ui-brand-official` 旁；它在优先级 `-10` 注册，因此在所有构建 profile 下都会覆盖处于默认优先级的官方占用者。矢量图形位于 `src/client/artwork.ts`，取自审定的 WiWork logo（`viewBox="0 0 645 151"`）。`Wi` 字母与 `Work` 字标内侧的强调部分保持粉色品牌渐变；`Work` 的其余部分使用 `var(--dsw-alias-label-primary)` 填充，因此在浅色与深色主题下都清晰可读。品牌素材更新时替换 `src/client/artwork.ts` 中的路径常量即可。
 
-`sidebar.brand.mark` 与 `sidebar.brand.name` 占用者分别以 `Wi` 字母与 `Work` 字标填充展开的品牌行与折叠轨道标记；`conversation.hero.brand.mark` 占用者以完整 WiWork logo 填充空白首页标题前的标记。占用者通过 `ctx.slots.inject()` 等待先到达的声明，并在销毁时一并释放三处注册。
+`sidebar.brand.mark` 占用者以完整 WiWork logo 填充展开的品牌行与空白首页的 `conversation.hero.brand.mark` 席位，并在 owner props 带 `rail: true` 时向收起的轨道提供紧凑的 `Wi` 字母标记；`sidebar.brand.name` 保持为空，抑制外壳渲染本地构建回退标签。占用者通过 `ctx.slots.inject()` 等待先到达的声明，并在销毁时一并释放三处注册。
 
 -----
 

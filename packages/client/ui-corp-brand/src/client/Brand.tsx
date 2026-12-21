@@ -15,21 +15,11 @@ import {
  */
 const WORK_FILL = 'var(--dsw-alias-label-primary)'
 
-/** ViewBox crop of the "Wi" monogram inside the full 645×151 logo. */
+/** ViewBox crop of the "Wi" monogram for the compact collapsed-rail glyph. */
 const WI_VIEWBOX = { x: 16, y: 4, width: 197, height: 143 } as const
 
-/**
- * ViewBox crop of the "Work" wordmark inside the full 645×151 logo. Its left
- * edge meets the mark crop at x=213 so the sidebar lockup preserves the
- * original SVG spacing without a CSS gap.
- */
-const WORK_VIEWBOX = { x: 213, y: 4, width: 425, height: 143 } as const
-
-/** Sidebar wordmark height in px; the brand row itself is 24px high. */
-const NAME_HEIGHT = 24
-
 /** Presentation supplied by every brand-mark slot this package occupies. */
-type CorpBrandMarkProps = SidebarBrandMarkOwnerProps | HeroBrandMarkOwnerProps
+export type CorpBrandLogoProps = SidebarBrandMarkOwnerProps & HeroBrandMarkOwnerProps
 
 /** Build a React id usable in an SVG `url(#…)` paint reference. */
 function svgId(raw: string): string {
@@ -55,56 +45,30 @@ function WiWorkGradient({ id, variant }: { id: string; variant: 'wi' | 'inner' }
 }
 
 /**
- * Render the WiWork "Wi" monogram for the sidebar brand-mark seat.
- * @param props - Host-supplied mark presentation.
- * @returns the WiWork monogram SVG.
+ * Render the complete WiWork logo for the blank-home hero mark and the
+ * expanded sidebar brand row. The collapsed sidebar rail requests the compact
+ * `Wi` monogram through `rail: true`.
+ * @param props - Host-supplied logo presentation.
+ * @returns the complete WiWork logo, or the compact rail monogram.
  */
-export function CorpBrandMark({ size }: CorpBrandMarkProps): ReactNode {
-  const gradientId = svgId(useId())
-  return (
-    <svg
-      width={(size * WI_VIEWBOX.width) / WI_VIEWBOX.height}
-      height={size}
-      viewBox={viewBoxOf(WI_VIEWBOX)}
-      fill="none"
-      data-corp-brand-mark=""
-      aria-hidden="true"
-    >
-      <defs><WiWorkGradient id={gradientId} variant="wi" /></defs>
-      <path d={WIWORK_WI_PATH} fill={`url(#${gradientId})`} />
-    </svg>
-  )
-}
-
-/**
- * Render the WiWork "Work" wordmark for the sidebar brand-name seat.
- * @returns the WiWork wordmark SVG.
- */
-export function CorpBrandName(): ReactNode {
-  const gradientId = svgId(useId())
-  return (
-    <svg
-      width={(NAME_HEIGHT * WORK_VIEWBOX.width) / WORK_VIEWBOX.height}
-      height={NAME_HEIGHT}
-      viewBox={viewBoxOf(WORK_VIEWBOX)}
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs><WiWorkGradient id={gradientId} variant="inner" /></defs>
-      <path d={WIWORK_WORK_PATH} fill={WORK_FILL} />
-      <path d={WIWORK_WORK_INNER_PATH} fill={`url(#${gradientId})`} />
-    </svg>
-  )
-}
-
-/**
- * Render the complete WiWork logo for the blank-home hero brand-mark seat.
- * @param props - Host-supplied hero mark presentation.
- * @returns the complete WiWork logo SVG.
- */
-export function CorpBrandLogo({ size }: HeroBrandMarkOwnerProps): ReactNode {
+export function CorpBrandLogo({ size, rail = false }: CorpBrandLogoProps): ReactNode {
   const wiGradientId = svgId(useId())
   const innerGradientId = svgId(useId())
+  if (rail) {
+    return (
+      <svg
+        width={(size * WI_VIEWBOX.width) / WI_VIEWBOX.height}
+        height={size}
+        viewBox={viewBoxOf(WI_VIEWBOX)}
+        fill="none"
+        data-corp-brand-mark=""
+        aria-hidden="true"
+      >
+        <defs><WiWorkGradient id={wiGradientId} variant="wi" /></defs>
+        <path d={WIWORK_WI_PATH} fill={`url(#${wiGradientId})`} />
+      </svg>
+    )
+  }
   return (
     <svg
       width={(size * 645) / 151}
@@ -123,4 +87,14 @@ export function CorpBrandLogo({ size }: HeroBrandMarkOwnerProps): ReactNode {
       <path d={WIWORK_WI_PATH} fill={`url(#${wiGradientId})`} />
     </svg>
   )
+}
+
+/**
+ * Reserve the sidebar brand-name seat without drawing: the complete logo in
+ * the mark seat already includes the wordmark, and this occupant keeps the
+ * shell's local-build fallback label from rendering.
+ * @returns `null`.
+ */
+export function CorpBrandName(): null {
+  return null
 }

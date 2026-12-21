@@ -20,7 +20,8 @@
 | `.github/workflows/wiwork-*.yml` | GitHub Actions | 新增 | 定时同步检查与升级 PR | 不适用（工具自身） |
 | `.gitlab/wiwork.yml` | GitLab CI | 新增 | 定时同步检查片段 | 不适用（工具自身） |
 | `packages/client/ui-corp-brand/**` | 新增 | new | 内部 WiWork 品牌包（侧栏 Wi/Work 字标、首屏完整 logo 及主题化 Work 填充） | 企业提供新品牌素材时替换 |
-| `packages/client/locale/**`, `packages/client/remote-connection/**`, `packages/client/ui-*/**` | packages/client | 修改 | 客户端 UI 产品名文案（DeepSeek Harness / DSH → WiWork）、8 语言本地化与测试期望/快照 | — |
+| `packages/client/locale/**`, `packages/client/remote-connection/**`, `packages/client/ui-*/**` | packages/client | 修改 | 客户端 UI 产品名文案（DeepSeek Harness / DSH → WiWork）、hero 标语与侧栏/首屏 WiWork 品牌布局、8 语言本地化与测试期望/快照 | — |
+| `snapshots/web/fresh-round-trip/blank-reload.expected.md`, `snapshots/web/lifecycle-chrome/hero.expected.md`, `snapshots/web/lifecycle-chrome/plan-active.expected.md`, `snapshots/web/lifecycle-chrome/plan-active-zh.expected.md`, `snapshots/web/voice-input/ui.expected.md` | snapshots/web | 修改 | hero 标语更新为「心想·事成」的 Web 会话快照期望 | — |
 | `packages/client/README.md`, `packages/client/README.zh.md`, `packages/client/README.i18n.yaml` | packages/client | 修改 | 客户端包索引表加入 ui-corp-brand | — |
 | `packages/bundle/web-app/cordis.patch.yml`, `packages/bundle/web-app/package.json` | packages/bundle/web-app | 修改 | 在 web-app 组合中挂载 ui-corp-brand | — |
 | `packages/extensions/cordis-client-runner/src/client/slot-catalog.ts` | packages/extensions | 修改 | gen-client-catalog 生成物（含内部品牌包槽位） | — |

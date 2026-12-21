@@ -1,7 +1,7 @@
 // The composer remains in ConversationRoot so switching out of the blank-draft
 // phase does not remount its textarea.
 
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import type { ReactNode, Ref } from 'react'
 import {
   FISH_LOGO_PATH, FISH_LOGO_VIEWBOX, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
@@ -126,6 +126,30 @@ function HeroFish({ hovering }: { hovering: boolean }) {
   )
 }
 
+/** Marker inside localized hero slogans that renders as a brand-gradient dot. */
+const HEADLINE_DOT = '·'
+
+/**
+ * Render a localized hero headline, turning each `·` marker into a gradient dot
+ * between the slogan groups.
+ * @param props.text - Localized headline copy.
+ * @returns the headline text with decorative separator dots.
+ */
+function HeroHeadline({ text }: { text: string }): ReactNode {
+  const parts = text.split(HEADLINE_DOT)
+  if (parts.length === 1) return text
+  return (
+    <>
+      {parts.map((part, index) => (
+        <Fragment key={`${String(index)}-${part}`}>
+          {index > 0 && <span className={css.headlineDot} aria-hidden="true" />}
+          {part}
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 /**
  * Render the hero chrome (headline only; no composer, no workspace row).
  * @param props - see {@link HeroShellProps}.
@@ -153,9 +177,10 @@ export function HeroShell({ t, renderSlot, headline, children }: HeroShellProps)
             })}
           </span>
           <span className={css.titleGroup}>
-            {/* Own element: keeps the headline text addressable apart from the badge. */}
-            <span>{headline ?? t('hero.headline')}</span>
-            {headline === undefined && <span className={css.previewBadge}>{t('hero.preview')}</span>}
+            {/* Own element: keeps the headline text addressable apart from the brand mark. */}
+            <span className={css.headlineTitle}>
+              <HeroHeadline text={headline ?? t('hero.headline')} />
+            </span>
           </span>
         </div>
         <div className={css.body}>

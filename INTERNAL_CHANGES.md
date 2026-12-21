@@ -20,7 +20,7 @@
 | `.github/workflows/wiwork-*.yml` | GitHub Actions | 新增 | 定时同步检查与升级 PR | 不适用（工具自身） |
 | `.gitlab/wiwork.yml` | GitLab CI | 新增 | 定时同步检查片段 | 不适用（工具自身） |
 | `packages/client/ui-corp-brand/**` | 新增 | new | 内部 WiWork 品牌包（侧栏 Wi/Work 字标、首屏完整 logo 及主题化 Work 填充） | 企业提供新品牌素材时替换 |
-| `packages/client/locale/**`, `packages/client/remote-connection/**`, `packages/client/ui-*/**` | packages/client | 修改 | 客户端 UI 产品名文案（DeepSeek Harness / DSH → WiWork）、hero 标语与侧栏/首屏 WiWork 品牌布局、8 语言本地化与测试期望/快照 | — |
+| `packages/client/locale/**`, `packages/client/remote-connection/**`, `packages/client/ui-*/**` | packages/client | 修改 | 客户端 UI 产品名文案（DeepSeek Harness / DSH → WiWork）、hero 标语与侧栏/首屏 WiWork 品牌布局、移除首页点击鲸鱼动画、8 语言本地化与测试期望/快照 | — |
 | `snapshots/web/fresh-round-trip/blank-reload.expected.md`, `snapshots/web/lifecycle-chrome/hero.expected.md`, `snapshots/web/lifecycle-chrome/plan-active.expected.md`, `snapshots/web/lifecycle-chrome/plan-active-zh.expected.md`, `snapshots/web/voice-input/ui.expected.md` | snapshots/web | 修改 | hero 标语更新为「心想·事成」的 Web 会话快照期望 | — |
 | `packages/client/README.md`, `packages/client/README.zh.md`, `packages/client/README.i18n.yaml` | packages/client | 修改 | 客户端包索引表加入 ui-corp-brand | — |
 | `packages/bundle/web-app/cordis.patch.yml`, `packages/bundle/web-app/package.json` | packages/bundle/web-app | 修改 | 在 web-app 组合中挂载 ui-corp-brand | — |
@@ -28,6 +28,8 @@
 | `packages/preset/agent-preset/skills/dsh-doc/references/packages.md` | packages/preset | 修改 | gen-plugin-packages 生成物（含内部品牌包） | — |
 | `tsconfig.client.json`, `tsconfig.base.json`, `pnpm-lock.yaml` | 仓库根 | 修改 | 新包的类型检查 / 源码别名 / 锁文件接线 | 不适用（工具自身） |
 | `scripts/verify-package-readme-model-experience.ts` | scripts | 修改 | 登记内部品牌包的 Model Experience 审计项 | 不适用（工具自身） |
+| `docs/subsystems/slots.md`, `docs/subsystems/slots.zh.md` | docs/subsystems | 修改 | 移除首页鲸鱼 frame 层占用后的 slot 树说明 | — |
+| `scripts/typed-errors.baseline.json` | scripts | 修改 | 移除已删除鲸鱼渲染器对应的 Error 基线放行项 | 不适用（工具自身） |
 | `packages/corp-*/**` | 新增 | new | 企业内部插件与适配器 | 上游提供同等能力时迁出 |
 | `packages/bundle/corp/**` | 新增 | new | 内部组合包（corp bundle） | 上游提供同等能力时迁出 |
 | `apps/corp-*/**` | 新增 | new | 企业内部应用 / 打包壳 | 上游提供同等能力时迁出 |

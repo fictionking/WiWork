@@ -308,6 +308,17 @@
   min-width: 0;
 }
 
+/* The internal WiWork lockup centers in the available sidebar brand row. */
+.brand:has([data-corp-brand-mark]) {
+  justify-content: center;
+  padding-right: 8px;
+}
+
+/* Balance the in-flow 28px toggle and its 8px gap when it shares the row. */
+.brand:has([data-corp-brand-mark]):has(+ .toggle) {
+  padding-left: 36px;
+}
+
 .brandMark {
   flex: none;
   display: inline-flex;

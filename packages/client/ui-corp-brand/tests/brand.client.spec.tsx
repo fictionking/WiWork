@@ -76,6 +76,7 @@ describe('internal browser-brand plugin', () => {
     expect(markSvg?.getAttribute('width')).toBe('197')
     expect(markSvg?.getAttribute('height')).toBe('143')
     expect(markSvg?.getAttribute('viewBox')).toBe('16 4 197 143')
+    expect(markSvg?.hasAttribute('data-corp-brand-mark')).toBe(true)
     expect(mark.container.querySelectorAll('path')).toHaveLength(1)
     mark.unmount()
 

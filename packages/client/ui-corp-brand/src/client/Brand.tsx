@@ -63,6 +63,7 @@ export function CorpBrandMark({ size }: CorpBrandMarkProps): ReactNode {
       height={size}
       viewBox={viewBoxOf(WI_VIEWBOX)}
       fill="none"
+      data-corp-brand-mark=""
       aria-hidden="true"
     >
       <defs><WiWorkGradient id={gradientId} variant="wi" /></defs>
